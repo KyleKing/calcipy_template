@@ -49,6 +49,21 @@ local function hookPin(repoUrl: String, versionPattern: String, sourceFile: Stri
 }
 
 tools = new {
+  ["ruff"] = new {
+    resolver = "pypi"
+    resolverName = "ruff"
+    sites = new {
+      new Config.Site {
+        file = "package_template/pyproject.toml.jinja"
+        pattern = #"required-version = ">=([\d.]+),<"#
+        expect = 1
+      }
+    }
+    hold = new Config.Hold {
+      reason = "ADR-0009 bounds the lint-fix hook to one ruff minor; raise the ceiling after reviewing preview rule changes"
+      max = "0.18.0"
+    }
+  }
   ["action-gh-release"] = new {
     resolver = "github-action"
     resolverName = "softprops/action-gh-release"
