@@ -49,6 +49,17 @@ local function hookPin(repoUrl: String, versionPattern: String, sourceFile: Stri
 }
 
 tools = new {
+  ["vale-ai-tells"] = new {
+    resolver = "github-release"
+    resolverName = "tbhb/vale-ai-tells"
+    sites = new {
+      new Config.Site {
+        file = "package_template/.vale.ini"
+        pattern = #"vale-ai-tells/releases/download/v([\d.]+)/"#
+        expect = 1
+      }
+    }
+  }
   ["ruff"] = new {
     resolver = "pypi"
     resolverName = "ruff"
