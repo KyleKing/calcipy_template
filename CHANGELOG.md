@@ -1,3 +1,9 @@
+## 6.3.0 (2026-12-01)
+
+### Feat
+
+- ship a default .vale.ini so lint.prose runs in generated projects
+
 ## 6.2.0 (2026-12-01)
 
 ### Feat
