@@ -1,3 +1,9 @@
+## 6.0.0 (2026-12-01)
+
+### Feat
+
+- require Python 3.11 and fix the generated pyright, ty, and import checks
+
 ## 5.5.2 (2026-09-01)
 
 ### Fix
