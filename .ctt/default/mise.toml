@@ -5,3 +5,21 @@ _.python.venv = {path = ".venv"}
 [tools]
 pkl = "0.33.1"
 python = ["3.11.18", "3.13.18"]
+
+[tasks.test]
+description = "Run tests with the default Python version"
+run = "uv run pytest tests/"
+
+[tasks."test:311"]
+description = "Run tests with Python 3.11"
+run = "uv run pytest tests/"
+tools.python = "3.11"
+
+[tasks."test:313"]
+description = "Run tests with Python 3.13"
+run = "uv run pytest tests/"
+tools.python = "3.13"
+
+[tasks."test:all"]
+depends = ["test:311", "test:313"]
+description = "Run tests on all supported Python versions (sequential)"
