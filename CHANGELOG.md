@@ -1,3 +1,9 @@
+## 6.2.0 (2026-12-01)
+
+### Feat
+
+- replace the generated noxfile with mise test tasks
+
 ## 6.1.0 (2026-12-01)
 
 ### Feat
