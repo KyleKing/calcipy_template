@@ -1,3 +1,9 @@
+## 6.1.0 (2026-12-01)
+
+### Feat
+
+- set ruff required-version in generated projects
+
 ## 6.0.0 (2026-12-01)
 
 ### Feat
