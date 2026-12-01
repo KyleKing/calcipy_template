@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from test_template import replace_me
+import test_template
 
-pprint(locals())  # ruff:ignore[p-print]
+pprint(vars(test_template))  # ruff:ignore[p-print]

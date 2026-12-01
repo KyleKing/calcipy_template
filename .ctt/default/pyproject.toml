@@ -5,6 +5,7 @@ requires = ["uv_build>=0.9.26,<2.0"]
 [dependency-groups]
 dev = [
   "calcipy[recommended]>=6.0.1",
+  "pyright>=1.1.414",
 ]
 
 [project]
@@ -14,7 +15,6 @@ authors = [
 classifiers = [
   "Development Status :: 1 - Planning",
   "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
@@ -29,7 +29,7 @@ license = "MIT"
 maintainers = []
 name = "test_template"
 readme = "docs/README.md"
-requires-python = ">=3.10.11"
+requires-python = ">=3.11.18"
 version = "0.0.1"
 
 [project.urls]
@@ -52,7 +52,7 @@ files = ["test_template", "tests"]
 no_implicit_reexport = true
 plugins = [
 ]
-python_version = "3.10"
+python_version = "3.11"
 show_column_numbers = true
 show_error_codes = true
 strict_equality = true
@@ -64,13 +64,13 @@ warn_unused_ignores = true
 
 [tool.pyright]
 include = ["test_template", "tests"]
-pythonVersion = "3.10"
+pythonVersion = "3.11"
 
 [tool.ruff]
 # Docs: https://github.com/charliermarsh/ruff
 # Tip: uv run ruff rule unused-noqa
 line-length = 120
-target-version = 'py310'
+target-version = 'py311'
 
 [tool.ruff.format]
 quote-style = 'single'
@@ -140,7 +140,7 @@ known-first-party = ['test_template']
   'assert', # Use of `assert` detected
   'import-private-name', # Private name import `_<>` from external module
   'missing-return-type-private-function', # Missing return type annotation for private function `test_make_diffable`
-  'missing-return-type-undocumented-public-function', # Missing return type annotation for public function
+  'missing-return-type-public-function', # Missing return type annotation for public function
   'missing-type-function-argument', # Missing type annotation for function argument
   'pytest-missing-fixture-name-underscore', # flake8-pytest-style: fixture does not return
   'too-many-positional-arguments', # Too many positional arguments (6/5)

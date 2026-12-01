@@ -2,6 +2,6 @@
 
 from pprint import pprint
 
-from {{ package_name_py }} import replace_me
+import {{ package_name_py }}
 
-pprint(locals())  # ruff:ignore[p-print]
+pprint(vars({{ package_name_py }}))  # ruff:ignore[p-print]
