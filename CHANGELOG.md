@@ -1,3 +1,9 @@
+## 7.0.1 (2026-12-02)
+
+### Fix
+
+- set Python floor and default to 3.11.5
+
 ## 7.0.0 (2026-12-02)
 
 ### Feat
