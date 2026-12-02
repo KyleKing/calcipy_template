@@ -1,6 +1,6 @@
 # Copier Calcipy
 
-Project scaffold for Python packages built on `calcipy` ([kyleking/calcipy](https://github.com/KyleKing/calcipy)). Built with `copier` so projects can be kept up-to-date
+Copier template for Python packages built on [calcipy](https://github.com/KyleKing/calcipy). `copier update` keeps generated projects current.
 
 ## Quick Start
 
@@ -22,9 +22,9 @@ alias copier-auto-update='copier-update --defaults'
 
 ## Alternatives
 
-This project scaffold is primarily for my personal use, so you may find that there are other templates that better support your use case. I would recommend any of these:
+This template serves my own projects. These templates may fit yours better:
 
-- [pawamoy/copier-poetry](https://github.com/pawamoy/copier-poetry) or [pawamoy/copier-pdm](https://github.com/pawamoy/copier-pdm) (both have heavily inspired this version!)
+- [pawamoy/copier-poetry](https://github.com/pawamoy/copier-poetry) or [pawamoy/copier-pdm](https://github.com/pawamoy/copier-pdm) (both inspired this template)
 - [cjolowicz/cookiecutter-hypermodern-python](https://github.com/cjolowicz/cookiecutter-hypermodern-python)
 
 ## Local Development
@@ -55,7 +55,7 @@ Regenerate `.ctt/default` afterward (`ctt`) so the copier-template-tester pre-co
 
 ## Releases
 
-Any push to the repository `main` branch will trigger a version bump based on [`commitizen` rules (`fix`, `feat`, etc.)](https://commitizen-tools.github.io/commitizen/)
+A push to `main` bumps the version from [`commitizen` rules (`fix`, `feat`, and so on)](https://commitizen-tools.github.io/commitizen/)
 
 ## Support
 
