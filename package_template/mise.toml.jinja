@@ -6,7 +6,7 @@ _.python.venv = {path = ".venv"}
 pkl = "0.33.1"
 python = ["{{ minimum_python }}", "3.13.18"]
 
-{%- set test_pythons = [minimum_python_short, "3.13"] %}
+{%- set test_pythons = ([minimum_python_short, "3.13"] | unique | list) %}
 
 [tasks.test]
 description = "Run tests with the default Python version"
