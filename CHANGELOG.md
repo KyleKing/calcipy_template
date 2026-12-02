@@ -1,3 +1,9 @@
+## 7.0.3 (2026-12-02)
+
+### Fix
+
+- call the run task for code tags in the docs workflow
+
 ## 7.0.2 (2026-12-02)
 
 ### Fix
