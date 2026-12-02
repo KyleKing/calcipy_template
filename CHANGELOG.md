@@ -1,3 +1,12 @@
+## 7.0.2 (2026-12-02)
+
+### Fix
+
+- collect code tags in the docs workflow instead of a pre-push hook
+- keep a project's own noxfile through copier updates
+- keep project ignore rules that copier rejects at the end of .gitignore
+- **ci**: mint a GitHub App token for the freshness PR when the app secrets exist
+
 ## 7.0.1 (2026-12-02)
 
 ### Fix
