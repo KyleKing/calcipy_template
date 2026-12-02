@@ -4,7 +4,7 @@ _.python.venv = {path = ".venv"}
 
 [tools]
 pkl = "0.33.1"
-python = ["{{ minimum_python }}", "3.13.18"]
+python = ["{{ mise_python_minimum }}", "3.13.18"]
 
 
 [tasks.test]
@@ -14,7 +14,7 @@ run = "uv run pytest tests/"
 [tasks."test:{{ ver | replace('.', '') }}"]
 description = "Run tests with Python {{ ver }}"
 run = "uv run pytest tests/"
-tools.python = "{{ minimum_python if ver == minimum_python_short else ver }}"
+tools.python = "{{ mise_python_minimum if ver == minimum_python_short else ver }}"
 {% endfor %}
 [tasks."test:all"]
 depends = [{% for ver in supported_pythons %}"test:{{ ver | replace('.', '') }}"{% if not loop.last %}, {% endif %}{% endfor %}]

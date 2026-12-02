@@ -59,4 +59,6 @@ A push to `main` bumps the version from [`commitizen` rules (`fix`, `feat`, and 
 
 ## Python Version Floor
 
-`minimum_python` must be `3.11.5` or later. `minimum_python_short` and `supported_pythons` derive from it. The `7.0.0` migration in `copier.yml` rewrites a lower recorded answer to `3.11.18` before `copier update` re-reads the answers, so no manual edit is needed.
+`minimum_python` must be `minimum_python_floor` (`3.11.5`) or later. `minimum_python_short` and `supported_pythons` derive from it, and the validator and default share it. The `7.0.0` migration raises a lower recorded answer to the floor before `copier update` re-reads the answers. It repeats `3.11.5` because copier does not expose hidden questions to migration commands, so change both together.
+
+mise cannot install every 3.11 patch (3.11.5 fails the GitHub attestation check), so `mise.toml` pins `mise_python_minimum` (at least `3.11.18`) for the minimum-version test task while `requires-python` keeps the floor.

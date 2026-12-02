@@ -24,10 +24,11 @@ _migrations:
         from pathlib import Path
 
         path = Path('.copier-answers.yml')
+        floor = '3.11.5'
         text = path.read_text(encoding='utf-8')
         match = re.search(r'^minimum_python: [\'"]?(\d+)\.(\d+)\.(\d+)', text, re.M)
-        if match and tuple(map(int, match.groups())) < (3, 11, 5):
-            path.write_text(re.sub(r'^minimum_python: .*$', 'minimum_python: 3.11.18', text, flags=re.M), encoding='utf-8')
+        if match and tuple(map(int, match.groups())) < tuple(map(int, floor.split('.'))):
+            path.write_text(re.sub(r'^minimum_python: .*$', f'minimum_python: {floor}', text, flags=re.M), encoding='utf-8')
 
 _message_after_copy: |
   The '{{ package_name_py }}' package has been initialized!
@@ -113,15 +114,26 @@ cname:
   help: Canonical Website Name used for the documentation website
   default: "{{ project_name }}.{{ author_username }}.me"
 
+minimum_python_floor:
+  type: str
+  when: false
+  default: 3.11.5
+
 minimum_python:
   type: str
-  help: The minimum Python version as X.Y.Z (3.11.5 or later)
-  default: 3.11.18
+  help: The minimum Python version as X.Y.Z ({{ minimum_python_floor }} or later)
+  default: "{{ minimum_python_floor }}"
   validator: >-
     {% set parts = minimum_python.split('.') %}
-    {% if parts | length != 3 or (parts[0] | int, parts[1] | int, parts[2] | int) < (3, 11, 5) %}
-    Use a full X.Y.Z version of 3.11.5 or later
+    {% set floor = minimum_python_floor.split('.') %}
+    {% if parts | length != 3 or (parts[0] | int, parts[1] | int, parts[2] | int) < (floor[0] | int, floor[1] | int, floor[2] | int) %}
+    Use a full X.Y.Z version of {{ minimum_python_floor }} or later
     {% endif %}
+
+mise_python_minimum:
+  type: str
+  when: false
+  default: "{% set p = minimum_python.split('.') %}{{ minimum_python if p[1] | int > 11 or p[2] | int > 18 else '3.11.18' }}"
 
 minimum_python_short:
   type: str

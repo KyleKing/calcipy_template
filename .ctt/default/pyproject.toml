@@ -32,7 +32,7 @@ license = "MIT"
 maintainers = []
 name = "test_template"
 readme = "docs/README.md"
-requires-python = ">=3.11.18"
+requires-python = ">=3.11.5"
 version = "0.0.1"
 
 [project.urls]
