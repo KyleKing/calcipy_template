@@ -23,9 +23,9 @@ jobs:
       # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
 
-      - uses: kyleking/doneram@ff64f23833d5b3b652eeb93608f86195c5d29d69 # v3.2.1
+      - uses: kyleking/doneram@835bf9faec56ff996f9dc01988aa90c1891a8bbf # v3.2.2
         with:
-          version: v3.2.1
+          version: v3.2.2
 
       - id: check
         env:

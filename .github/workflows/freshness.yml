@@ -27,9 +27,9 @@ jobs:
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
-      - uses: kyleking/doneram@ff64f23833d5b3b652eeb93608f86195c5d29d69 # v3.2.1
+      - uses: kyleking/doneram@835bf9faec56ff996f9dc01988aa90c1891a8bbf # v3.2.2
         with:
-          version: v3.2.1
+          version: v3.2.2
 
       - id: check
         env:
