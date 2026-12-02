@@ -1,3 +1,10 @@
+## 6.3.1 (2026-12-02)
+
+### Fix
+
+- keep project dependency groups apart from template-owned ones so updates merge
+- render each test Python once, keep project dependencies and ignore rules across updates
+
 ## 6.3.0 (2026-12-01)
 
 ### Feat
