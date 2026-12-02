@@ -50,6 +50,25 @@ _migrations:
             ignore.write_text('\n'.join([*lines, *added]) + '\n', encoding='utf-8')
             rej.unlink()
 
+  # Delete once every project is past 7.0.2
+  - version: 7.0.2
+    when: "true"
+    command:
+      - "{{ _copier_python }}"
+      - -c
+      - |
+        import sys
+        from pathlib import Path
+
+        keep = Path('noxfile.py.copier-keep')
+        nox = Path('noxfile.py')
+        if sys.argv[1] == 'before':
+            if nox.is_file() and 'def ' in nox.read_text(encoding='utf-8'):
+                nox.rename(keep)
+        elif keep.is_file():
+            keep.rename(nox)
+      - "{{ _stage }}"
+
 _message_after_copy: |
   The '{{ package_name_py }}' package has been initialized!
 
