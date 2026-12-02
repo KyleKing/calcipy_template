@@ -1,3 +1,9 @@
+## 6.3.4 (2026-12-02)
+
+### Fix
+
+- **ci**: push the bump commit and its tag atomically
+
 ## 6.3.3 (2026-12-02)
 
 ### Fix
