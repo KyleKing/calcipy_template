@@ -4,6 +4,9 @@ requires = ["uv_build>=0.9.26,<2.0"]
 
 [dependency-groups]
 dev = []
+# Template-owned: `copier update` rewrites this group.
+# Add project dependencies to `dev` above or to `[project].dependencies`.
+# Keep these comments so project edits above merge cleanly.
 template = [
   "calcipy[recommended]>=6.0.1",
   "corallium>=2.2.0",
