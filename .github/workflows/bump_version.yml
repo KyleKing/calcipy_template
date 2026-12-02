@@ -34,6 +34,7 @@ jobs:
         with:
           branch: main
           changelog_increment_filename: body.md
+          push: false
           github_token: ${{ secrets.GITHUB_TOKEN }}
 
       # REVISION == PREVIOUS_REVISION means commitizen found no bumpable commits
@@ -48,6 +49,11 @@ jobs:
           fi
           echo "version=$REVISION" >> "$GITHUB_OUTPUT"
           echo "tag=$(git tag --points-at HEAD | head -n1)" >> "$GITHUB_OUTPUT"
+
+      # One atomic push: a rejected branch push must not leave the tag behind.
+      - name: Push the bump commit and tag together
+        if: steps.bump.outputs.released == 'true'
+        run: git push --atomic origin "HEAD:main" "refs/tags/${{ steps.bump.outputs.tag }}"
 
       - name: Generate GitHub Release Notes
         if: steps.bump.outputs.released == 'true'
