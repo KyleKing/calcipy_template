@@ -56,3 +56,7 @@ Regenerate `.ctt/default` afterward (`ctt`) so the copier-template-tester pre-co
 ## Releases
 
 A push to `main` bumps the version from [`commitizen` rules (`fix`, `feat`, and so on)](https://commitizen-tools.github.io/commitizen/)
+
+## Python Version Floor
+
+`minimum_python` must be `3.11.5` or later. `minimum_python_short` and `supported_pythons` derive from it. The `7.0.0` migration in `copier.yml` rewrites a lower recorded answer to `3.11.18` before `copier update` re-reads the answers, so no manual edit is needed.

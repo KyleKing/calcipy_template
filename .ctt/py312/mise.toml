@@ -1,0 +1,31 @@
+[env]
+DISABLE_MKDOCS_2_WARNING = "true"
+_.python.venv = {path = ".venv"}
+
+[tools]
+pkl = "0.33.1"
+python = ["3.12.4", "3.13.18"]
+
+
+[tasks.test]
+description = "Run tests with the default Python version"
+run = "uv run pytest tests/"
+
+[tasks."test:312"]
+description = "Run tests with Python 3.12"
+run = "uv run pytest tests/"
+tools.python = "3.12.4"
+
+[tasks."test:313"]
+description = "Run tests with Python 3.13"
+run = "uv run pytest tests/"
+tools.python = "3.13"
+
+[tasks."test:314"]
+description = "Run tests with Python 3.14"
+run = "uv run pytest tests/"
+tools.python = "3.14"
+
+[tasks."test:all"]
+depends = ["test:312", "test:313", "test:314"]
+description = "Run tests on all supported Python versions (sequential)"

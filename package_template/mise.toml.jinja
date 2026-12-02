@@ -6,17 +6,16 @@ _.python.venv = {path = ".venv"}
 pkl = "0.33.1"
 python = ["{{ minimum_python }}", "3.13.18"]
 
-{%- set test_pythons = ([minimum_python_short, "3.13"] | unique | list) %}
 
 [tasks.test]
 description = "Run tests with the default Python version"
 run = "uv run pytest tests/"
-{% for ver in test_pythons %}
+{% for ver in supported_pythons %}
 [tasks."test:{{ ver | replace('.', '') }}"]
 description = "Run tests with Python {{ ver }}"
 run = "uv run pytest tests/"
-tools.python = "{{ ver }}"
+tools.python = "{{ minimum_python if ver == minimum_python_short else ver }}"
 {% endfor %}
 [tasks."test:all"]
-depends = [{% for ver in test_pythons %}"test:{{ ver | replace('.', '') }}"{% if not loop.last %}, {% endif %}{% endfor %}]
+depends = [{% for ver in supported_pythons %}"test:{{ ver | replace('.', '') }}"{% if not loop.last %}, {% endif %}{% endfor %}]
 description = "Run tests on all supported Python versions (sequential)"

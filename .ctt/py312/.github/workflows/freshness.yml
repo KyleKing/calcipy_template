@@ -1,0 +1,42 @@
+---
+name: Freshness
+
+"on":
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # pkl evaluates .doneram.pkl and mise answers the tool resolvers.
+      - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
+
+      - uses: kyleking/doneram@835bf9faec56ff996f9dc01988aa90c1891a8bbf # v3.2.2
+        with:
+          version: v3.2.2
+
+      - id: check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: doneram update --output /tmp/doneram.json
+
+      - uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+        if: steps.check.outputs.has_upgrades == 'true'
+        with:
+          branch: chore/doneram-updates
+          draft: true
+          delete-branch: true
+          title: ${{ steps.check.outputs.title }}
+          body: ${{ steps.check.outputs.body }}

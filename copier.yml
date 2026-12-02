@@ -13,6 +13,22 @@ _tasks:
   - uv run _poetry_to_uv_migration.py
   - python _copier_post_generation.py
 
+_migrations:
+  - version: 7.0.0
+    when: "{{ _stage == 'before' }}"
+    command:
+      - "{{ _copier_python }}"
+      - -c
+      - |
+        import re
+        from pathlib import Path
+
+        path = Path('.copier-answers.yml')
+        text = path.read_text(encoding='utf-8')
+        match = re.search(r'^minimum_python: [\'"]?(\d+)\.(\d+)\.(\d+)', text, re.M)
+        if match and tuple(map(int, match.groups())) < (3, 11, 5):
+            path.write_text(re.sub(r'^minimum_python: .*$', 'minimum_python: 3.11.18', text, flags=re.M), encoding='utf-8')
+
 _message_after_copy: |
   The '{{ package_name_py }}' package has been initialized!
 
@@ -99,14 +115,23 @@ cname:
 
 minimum_python:
   type: str
-  help: The minimum Python version
+  help: The minimum Python version as X.Y.Z (3.11.5 or later)
   default: 3.11.18
+  validator: >-
+    {% set parts = minimum_python.split('.') %}
+    {% if parts | length != 3 or (parts[0] | int, parts[1] | int, parts[2] | int) < (3, 11, 5) %}
+    Use a full X.Y.Z version of 3.11.5 or later
+    {% endif %}
 
 minimum_python_short:
   type: str
-  help: Two-digit version of the minimum Python
-  # FYI: {% set major,minor,patch = minimum_python.split('.') %}{{ major }}.{{ minor }}
-  default: "3.11"
+  when: false
+  default: "{% set major,minor,patch = minimum_python.split('.') %}{{ major }}.{{ minor }}"
+
+supported_pythons:
+  type: json
+  when: false
+  default: "{{ ['3.11', '3.12', '3.13', '3.14'] | select('ge', minimum_python_short) | list | tojson }}"
 
 extends_calcipy:
   type: bool
