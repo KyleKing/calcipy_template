@@ -1,7 +1,7 @@
 [project]
 authors = [{email = "dev.act.kyle@gmail.com", name = "Kyle King"}]
 dependencies = [
-  "tomlkit>=0.13.2",
+  "tomlkit>=0.15.3",
 ]
 description = "Project scaffold for Python packages built on calcipy. Utilizes copier to keep projects up to date"
 name = "calcipy_template"
