@@ -30,6 +30,26 @@ _migrations:
         if match and tuple(map(int, match.groups())) < tuple(map(int, floor.split('.'))):
             path.write_text(re.sub(r'^minimum_python: .*$', f'minimum_python: {floor}', text, flags=re.M), encoding='utf-8')
 
+  # Delete once every project is past 7.0.2
+  - version: 7.0.2
+    when: "{{ _stage == 'after' }}"
+    command:
+      - "{{ _copier_python }}"
+      - -c
+      - |
+        from pathlib import Path
+
+        ignore = Path('.gitignore')
+        rej = Path('.gitignore.rej')
+        if ignore.is_file() and rej.is_file():
+            lines = ignore.read_text(encoding='utf-8').splitlines()
+            added = [
+                line[1:] for line in rej.read_text(encoding='utf-8').splitlines()
+                if line.startswith('+') and (not line[1:] or line[1:] not in lines)
+            ]
+            ignore.write_text('\n'.join([*lines, *added]) + '\n', encoding='utf-8')
+            rej.unlink()
+
 _message_after_copy: |
   The '{{ package_name_py }}' package has been initialized!
 
