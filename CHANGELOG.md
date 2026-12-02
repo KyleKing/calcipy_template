@@ -1,3 +1,9 @@
+## 6.3.2 (2026-12-02)
+
+### Fix
+
+- install uv in the Freshness workflow and bump pinned tool versions
+
 ## 6.3.1 (2026-12-02)
 
 ### Fix
