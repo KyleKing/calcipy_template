@@ -152,6 +152,10 @@ cname:
   type: str
   help: Canonical Website Name used for the documentation website
   default: "{{ project_name }}.{{ author_username }}.me"
+is_private:
+  type: bool
+  help: If True, the repository is private and does not publish documentation to GitHub Pages
+  default: false
 
 minimum_python_floor:
   type: str
