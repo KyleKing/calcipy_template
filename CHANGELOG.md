@@ -1,3 +1,9 @@
+## 8.1.2 (2026-12-15)
+
+### Fix
+
+- **ci**: sync with a managed Python so CI meets the project's patch floor
+
 ## 8.1.1 (2026-12-15)
 
 ### Fix
