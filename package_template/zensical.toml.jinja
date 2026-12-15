@@ -1,0 +1,57 @@
+[project]
+site_name = "{{ package_name_py }}"
+site_author = "{{ author_name }}"
+site_description = "{{ package_name_py }} project documentation"
+site_url = "https://{{ cname }}"
+repo_name = "{{ repository_namespace }}/{{ project_name }}"
+repo_url = "{{ repository_url }}"
+edit_uri = "edit/main/{{ doc_dir }}"
+docs_dir = "{{ doc_dir }}"
+site_dir = "releases/site"
+watch = ["{{ package_name_py }}"]
+extra_css = ["_styles/mkdocstrings.css"]
+extra_javascript = [
+  "https://cdnjs.cloudflare.com/ajax/libs/tablesort/5.7.1/tablesort.min.js",
+  "_javascript/tables.js",
+]
+
+[project.theme]
+features = ["navigation.indexes", "toc.autohide"]
+
+[project.theme.palette]
+scheme = "default"
+accent = "green"
+
+[project.theme.icon]
+repo = "fontawesome/brands/github"
+
+[project.plugins.api-autonav]
+modules = ["{{ package_name_py }}"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_section_style = "spacy"
+line_length = 120
+separate_signature = true
+show_category_heading = true
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+extra = {}
+fenced_code = {}
+footnotes = {}
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.linenums = true
+pymdownx.highlight.linenums_style = "pymdownx-inline"
+pymdownx.superfences = {}
+pymdownx.tabbed = {}
+pymdownx.tasklist.clickable_checkbox = true
+pymdownx.tasklist.custom_checkbox = true
+smarty = {}
+tables = {}
+toc.permalink = "⚓︎"
+toc.toc_depth = 5

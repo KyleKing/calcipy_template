@@ -25,7 +25,7 @@ local setupAction = "package_template/.github/actions/setup/action.yml.jinja"
 local rootBumpYml = ".github/workflows/bump_version.yml"
 local rootFreshnessYml = ".github/workflows/freshness.yml"
 local pkgFreshnessYml = "package_template/.github/workflows/freshness.yml"
-local mkdocsYml = "package_template/mkdocs.yml.jinja"
+local zensicalToml = "package_template/zensical.toml.jinja"
 local pkgMiseToml = "package_template/mise.toml.jinja"
 local rootPreCommit = ".pre-commit-config.yaml"
 local pkgPreCommit = "package_template/.pre-commit-config.yaml"
@@ -125,6 +125,11 @@ tools = new {
     resolverName = "kyleking/copier-template-tester"
     sites = new { hookPin("kyleking/copier-template-tester", #"([\d.]+)"#, rootPreCommit) }
   }
+  ["configure-pages"] = new {
+    resolver = "github-action"
+    resolverName = "actions/configure-pages"
+    sites = new { actionPin("actions/configure-pages", docsYml, 1) }
+  }
   ["create-github-app-token"] = new {
     resolver = "github-action"
     resolverName = "actions/create-github-app-token"
@@ -137,6 +142,11 @@ tools = new {
       actionPin("peter-evans/create-pull-request", rootFreshnessYml, 1)
       actionPin("peter-evans/create-pull-request", pkgFreshnessYml, 1)
     }
+  }
+  ["deploy-pages"] = new {
+    resolver = "github-action"
+    resolverName = "actions/deploy-pages"
+    sites = new { actionPin("actions/deploy-pages", docsYml, 1) }
   }
   ["doneram"] = new {
     resolver = "github-action"
@@ -250,7 +260,7 @@ tools = new {
     resolverName = "tablesort@tristen/tablesort"
     sites = new {
       new Config.Site {
-        file = mkdocsYml
+        file = zensicalToml
         pattern = #"cdnjs\.cloudflare\.com/ajax/libs/tablesort/([\d.]+)/tablesort\.min\.js"#
       }
     }
@@ -262,6 +272,11 @@ tools = new {
       hookPin("pappasam/toml-sort", #"v([\d.]+)"#, rootPreCommit)
       hookPin("pappasam/toml-sort", #"v([\d.]+)"#, pkgPreCommit)
     }
+  }
+  ["upload-pages-artifact"] = new {
+    resolver = "github-action"
+    resolverName = "actions/upload-pages-artifact"
+    sites = new { actionPin("actions/upload-pages-artifact", docsYml, 1) }
   }
   ["upload-artifact"] = new {
     resolver = "github-action"
