@@ -33,5 +33,5 @@ runs:{% raw %}
       shell: bash
 
     - name: Install Project and Minimum Subset of Dependencies{% endraw %}
-      run: uv sync --all-extras
+      run: uv sync --all-extras --managed-python
       shell: bash
