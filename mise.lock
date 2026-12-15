@@ -47,7 +47,7 @@ url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/3849249
 provenance = "github-attestations"
 
 [[tools."pipx:calcipy"]]
-version = "6.0.1"
+version = "7.0.0"
 backend = "pipx:calcipy"
 
 [tools."pipx:calcipy".options]
