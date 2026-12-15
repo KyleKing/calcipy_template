@@ -1,3 +1,9 @@
+## 8.1.0 (2026-12-15)
+
+### Feat
+
+- add is_private to skip publishing docs for private repositories
+
 ## 8.0.0 (2026-12-15)
 
 ### Feat
