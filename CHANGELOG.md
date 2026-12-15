@@ -1,3 +1,9 @@
+## 8.0.0 (2026-12-15)
+
+### Feat
+
+- **docs**: configure Zensical natively and deploy docs with GitHub Pages actions
+
 ## 7.0.3 (2026-12-02)
 
 ### Fix
