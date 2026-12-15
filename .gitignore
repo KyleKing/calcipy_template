@@ -223,3 +223,6 @@ coverage.json
 
 # ----------------------------------------------------------------------------------------------------------------------
 # Custom Rules
+
+# Written by the pre-push tags hook
+/CODE_TAG_SUMMARY.md
