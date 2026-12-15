@@ -4,4 +4,4 @@ from pprint import pprint
 
 import test_template
 
-pprint(vars(test_template))  # ruff:ignore[p-print]
+pprint(vars(test_template))  # ruff:ignore[pprint]
