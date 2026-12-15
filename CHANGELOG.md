@@ -1,3 +1,9 @@
+## 8.1.1 (2026-12-15)
+
+### Fix
+
+- **lint**: require ruff 0.17.7 and use its renamed rule selectors
+
 ## 8.1.0 (2026-12-15)
 
 ### Feat
