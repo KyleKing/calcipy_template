@@ -61,6 +61,8 @@ Regenerate `.ctt/default` afterward (`ctt`) so the copier-template-tester pre-co
 
 A push to `main` bumps the version from [`commitizen` rules (`fix`, `feat`, and so on)](https://commitizen-tools.github.io/commitizen/)
 
+This repository is trunk-based: commit small Conventional Commits straight to `main` and push, with no feature branches or pull requests for the maintainer's own changes, so the push is the release step. Pull `main` before pushing, because the bump commit moves it. Contributors other than the maintainer fork the repository and open a pull request. Projects generated from this template release manually with `./run release` instead.
+
 ## Python Version Floor
 
 `minimum_python` must be `minimum_python_floor` (`3.11.5`) or later. `minimum_python_short` and `supported_pythons` derive from it, and the validator and default share it. The `7.0.0` migration raises a lower recorded answer to the floor before `copier update` re-reads the answers. It repeats `3.11.5` because copier does not expose hidden questions to migration commands, so change both together.
