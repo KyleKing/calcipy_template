@@ -1,3 +1,9 @@
+## 8.2.0 (2026-12-20)
+
+### Feat
+
+- **hooks**: refuse owner commits off main
+
 ## 8.1.2 (2026-12-15)
 
 ### Fix
