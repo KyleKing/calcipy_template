@@ -248,6 +248,7 @@ tools = new {
       actionPin("astral-sh/setup-uv", publishYml, 2)
       actionPin("astral-sh/setup-uv", setupAction, 1)
       actionPin("astral-sh/setup-uv", rootFreshnessYml, 1)
+      actionPin("astral-sh/setup-uv", pkgFreshnessYml, 2)
     }
   }
   ["shellcheck-py"] = new {
