@@ -1,3 +1,9 @@
+## 8.4.1 (2026-12-29)
+
+### Fix
+
+- **docs**: describe the release steps that calcipy leaves to you (#33)
+
 ## 8.4.0 (2026-12-29)
 
 ### Feat
