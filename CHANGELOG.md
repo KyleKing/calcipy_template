@@ -1,3 +1,9 @@
+## 8.4.0 (2026-12-29)
+
+### Feat
+
+- **ci**: test only the oldest and newest Python (#32)
+
 ## 8.3.0 (2026-12-29)
 
 ### Feat
