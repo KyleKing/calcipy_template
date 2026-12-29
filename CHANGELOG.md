@@ -1,3 +1,9 @@
+## 8.4.4 (2026-12-29)
+
+### Fix
+
+- **deps**: update mise-action and tablesort (#34)
+
 ## 8.4.3 (2026-12-29)
 
 ### Fix
