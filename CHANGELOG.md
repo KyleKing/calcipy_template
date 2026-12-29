@@ -1,3 +1,9 @@
+## 8.4.3 (2026-12-29)
+
+### Fix
+
+- **ci**: install uv before doneram validates an update (#35)
+
 ## 8.4.2 (2026-12-29)
 
 ### Fix
