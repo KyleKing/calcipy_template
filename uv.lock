@@ -4,7 +4,7 @@ requires-python = ">=3.11"
 
 [[package]]
 name = "calcipy-template"
-version = "8.4.1"
+version = "8.4.3"
 source = { virtual = "." }
 dependencies = [
     { name = "tomlkit" },
