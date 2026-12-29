@@ -186,7 +186,7 @@ minimum_python_short:
 supported_pythons:
   type: json
   when: false
-  default: "{{ ['3.11', '3.12', '3.13', '3.14'] | select('ge', minimum_python_short) | list | tojson }}"
+  default: "{{ ['3.11', '3.12', '3.13', '3.14', '3.15'] | select('ge', minimum_python_short) | list | tojson }}"
 
 extends_calcipy:
   type: bool

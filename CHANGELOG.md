@@ -1,3 +1,21 @@
+## 8.4.1 (2026-12-29)
+
+### Fix
+
+- **docs**: describe the release steps that calcipy leaves to you (#33)
+
+## 8.4.0 (2026-12-29)
+
+### Feat
+
+- **ci**: test only the oldest and newest Python (#32)
+
+## 8.3.0 (2026-12-29)
+
+### Feat
+
+- support Python 3.15 (#31)
+
 ## 8.2.0 (2026-12-20)
 
 ### Feat
