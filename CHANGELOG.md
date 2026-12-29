@@ -1,3 +1,9 @@
+## 8.4.2 (2026-12-29)
+
+### Fix
+
+- **deps**: update pins and use Intel macOS runners (#30)
+
 ## 8.4.1 (2026-12-29)
 
 ### Fix
