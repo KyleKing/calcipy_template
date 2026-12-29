@@ -109,7 +109,7 @@ tools = new {
       actionPin("actions/checkout", docsYml, 1)
       actionPin("actions/checkout", rootBumpYml, 1)
       actionPin("actions/checkout", rootFreshnessYml, 1)
-      actionPin("actions/checkout", pkgFreshnessYml, 1)
+      actionPin("actions/checkout", pkgFreshnessYml, 2)
     }
   }
   ["commitizen"] = new {
@@ -133,7 +133,10 @@ tools = new {
   ["create-github-app-token"] = new {
     resolver = "github-action"
     resolverName = "actions/create-github-app-token"
-    sites = new { actionPin("actions/create-github-app-token", rootFreshnessYml, 1) }
+    sites = new {
+      actionPin("actions/create-github-app-token", rootFreshnessYml, 1)
+      actionPin("actions/create-github-app-token", pkgFreshnessYml, 1)
+    }
   }
   ["create-pull-request"] = new {
     resolver = "github-action"
@@ -153,7 +156,7 @@ tools = new {
     resolverName = "kyleking/doneram"
     sites = new {
       actionPin("kyleking/doneram", rootFreshnessYml, 1)
-      actionPin("kyleking/doneram", pkgFreshnessYml, 1)
+      actionPin("kyleking/doneram", pkgFreshnessYml, 2)
     }
   }
   ["doneram-schema"] = new {
@@ -175,7 +178,7 @@ tools = new {
     resolverName = "kyleking/doneram"
     sites = new {
       new Config.Site { file = rootFreshnessYml; pattern = #"version: v([\d.]+)"# }
-      new Config.Site { file = pkgFreshnessYml; pattern = #"version: v([\d.]+)"# }
+      new Config.Site { file = pkgFreshnessYml; pattern = #"version: v([\d.]+)"#; expect = 2 }
     }
   }
   ["download-artifact"] = new {
@@ -205,7 +208,7 @@ tools = new {
     resolverName = "jdx/mise-action"
     sites = new {
       actionPin("jdx/mise-action", rootFreshnessYml, 1)
-      actionPin("jdx/mise-action", pkgFreshnessYml, 1)
+      actionPin("jdx/mise-action", pkgFreshnessYml, 2)
     }
   }
   ["pkl"] = new {
